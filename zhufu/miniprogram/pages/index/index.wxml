@@ -1,0 +1,86 @@
+<!--index.wxml-->
+<wxs module="utils">
+  module.exports.includes = function(arr, item) {
+    return arr && arr.indexOf(item) > -1;
+  }
+</wxs>
+
+<view class="container">
+  <view class="bg-gradient"></view> <!-- 全局背景层 -->
+
+
+
+  <!-- Form Card -->
+  <view class="card">
+    <!-- Input 1: Name -->
+    <view class="form-item">
+      <text class="label">对方称呼</text>
+      <input class="input" placeholder="如：二舅 / 老板" placeholder-class="placeholder" bindinput="onNameInput" value="{{formData.name}}" />
+    </view>
+
+    <!-- Tags: Relation -->
+    <view class="form-item">
+      <text class="label">关系 (可多选)</text>
+      <view class="tags-container">
+        <block wx:for="{{relations}}" wx:key="*this">
+          <!-- 使用 WXS 判断是否选中 -->
+          <view class="tag {{utils.includes(formData.relation, item) ? 'active' : ''}}" bindtap="toggleRelation" data-value="{{item}}">{{item}}</view>
+        </block>
+      </view>
+    </view>
+
+    <!-- Input 2: Detail -->
+    <view class="form-item">
+      <text class="label">想夸夸TA的事</text>
+      <textarea class="textarea" placeholder="如：身体健康、升职加薪、脱单" placeholder-class="placeholder" bindinput="onEventInput" value="{{formData.event}}"></textarea>
+    </view>
+
+    <!-- Slider: Style -->
+    <view class="form-item">
+      <text class="label">语气风格</text>
+      <view class="slider-container">
+        <text class="slider-label">庄重</text>
+        <slider class="slider" min="0" max="100" value="{{formData.style}}" activeColor="#D93828" backgroundColor="#EEEEEE" block-color="#D93828" block-size="20" bindchanging="onStyleChange" bindchange="onStyleChange" />
+        <text class="slider-label">幽默</text>
+      </view>
+    </view>
+
+    <!-- Radio: Length -->
+    <view class="form-item">
+      <text class="label">祝福长度 (单选)</text>
+      <view class="tags-container">
+        <view class="tag {{formData.length === 'short' ? 'active' : ''}}" bindtap="selectLength" data-value="short">精简</view>
+        <view class="tag {{formData.length === 'normal' ? 'active' : ''}}" bindtap="selectLength" data-value="normal">标准</view>
+        <view class="tag {{formData.length === 'long' ? 'active' : ''}}" bindtap="selectLength" data-value="long">深情</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Action Button -->
+  <view class="footer">
+    <button class="generate-btn" hover-class="btn-hover" bindtap="onGenerate">🐴 获取马年吉言</button>
+    <view class="footer-count">已送出 {{userCount}} 份祝福</view>
+  </view>
+
+  <!-- Custom Result Modal -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal">
+    <view class="modal-content" catchtap="true">
+      <view class="modal-paper">
+        <view class="modal-inner-border">
+          <text class="modal-title">🧧 马年大吉</text>
+          <text class="modal-text" selectable="true">{{blessingResult}}</text>
+          
+          <view class="modal-actions">
+            <button class="modal-btn copy-btn" bindtap="copyBlessing">复制祝福</button>
+            <button class="modal-btn close-btn" bindtap="closeModal">再挑一条</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Bottom Banner Ad -->
+  <view class="ad-container" style="margin-top: 40rpx; padding-bottom: 20rpx;">
+    <ad unit-id="adunit-banner" ad-type="banner" ad-theme="white"></ad>
+  </view>
+</view>

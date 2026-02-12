@@ -1,0 +1,286 @@
+/**index.wxss**/
+page {
+  font-family: "Songti SC", "SimSun", serif; /* 宋体风格 */
+  color: #333333;
+}
+
+/* 统一输入层级样式 (Level 2) */
+input, 
+textarea {
+  font-size: 40rpx !important;    /* 确保字号够大，适合长辈阅读 */
+  color: #333333 !important;      /* 使用高对比度的深灰色 */
+  font-weight: 500 !important;    /* 统一使用中等粗细，增加质感 */
+  font-family: sans-serif;         /* 确保字体族一致 */
+}
+
+/* Placeholder 样式统一 */
+.input-placeholder,
+.textarea-placeholder {
+  font-size: 40rpx;
+  color: #999999;
+  font-weight: normal;
+}
+
+/* Global Background */
+.bg-gradient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -1;
+  background-color: #B03028; /* 深红背景 */
+}
+
+/* Optional Radial Light Source */
+.bg-gradient::after {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, rgba(217, 56, 40, 0) 70%);
+  pointer-events: none;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 30rpx; /* 减小上方 padding */
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: #B03028; /* 确保无白边 */
+  justify-content: flex-start; /* 确保靠上排列 */
+}
+
+/* Header Removed */
+
+/* Form Card (Solid Paper) */
+.card {
+  width: 100%;
+  background-color: #FFF5E6; /* 实色暖米/羊皮纸色 */
+  border-radius: 32rpx;
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
+  box-shadow: 0 10rpx 40rpx rgba(139, 0, 0, 0.2);
+  border: 2rpx solid #8B4513; /* 深褐细边框 */
+  margin-bottom: 40rpx;
+  margin-top: 30rpx; /* 微调上边距 */
+}
+
+.form-item {
+  margin-bottom: 24rpx; /* 压缩间距 */
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  display: block;
+  font-size: 36rpx; /* Level 1: Section Titles */
+  font-weight: bold;
+  color: #8E1E20; /* 深红 */
+  margin-bottom: 24rpx;
+}
+
+/* Modern Inputs (No Border) */
+.input {
+  width: 100%;
+  height: 96rpx;
+  background-color: rgba(255, 255, 255, 0.4);
+  border-radius: 16rpx;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+}
+
+
+
+/* Tags */
+.tags-container {
+  display: flex;
+  flex-wrap: nowrap; /* 禁止换行 */
+  justify-content: space-between; /* 均匀分布 */
+  gap: 10rpx; /* 减小间距 */
+}
+
+.tag {
+  padding: 20rpx 40rpx;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 40rpx;
+  font-size: 34rpx; /* Level 3: Interactive Options */
+  font-weight: normal;
+  color: #8E1E20; /* 与标题同色系 */
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.tag.active {
+  background: linear-gradient(135deg, #A61B15 0%, #D93828 100%); /* 深红渐变 */
+  color: #FFD700; /* 金色文字 */
+  box-shadow: 0 4rpx 12rpx rgba(166, 27, 21, 0.4);
+  border-color: rgba(255, 215, 0, 0.3);
+}
+
+/* Textarea */
+.textarea {
+  width: 100%;
+  height: 180rpx;
+  background-color: rgba(255, 255, 255, 0.4);
+  border-radius: 16rpx;
+  padding: 0 30rpx; /* 与 input 内边距一致 */
+  box-sizing: border-box;
+}
+
+/* Slider */
+.slider-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slider {
+  flex: 1;
+  margin: 0 24rpx;
+}
+
+.slider-label {
+  font-size: 34rpx; /* Level 3: Interactive Options - Must match tag */
+  color: #8E1E20; /* 与 tag 一致 */
+  font-weight: normal; /* 与 tag 一致 */
+}
+
+/* Footer Button */
+.footer {
+  width: 100%;
+  padding-bottom: 60rpx;
+}
+
+.generate-btn {
+  width: 420rpx !important; /* 缩小宽度 */
+  height: 100rpx;
+  line-height: 100rpx;
+  background: linear-gradient(to right, #FFA726, #F57F17); /* 传统金/橙渐变 */
+  color: #8E1E20; /* 深红文字 */
+  font-size: 36rpx;
+  font-weight: bold;
+  border-radius: 100rpx; /* 胶囊圆角 */
+  box-shadow: 0 10rpx 28rpx rgba(245, 127, 23, 0.4);
+  border: 3rpx solid #8E1E20; /* 装饰边框 (云纹风格) */
+  padding: 0;
+  animation: breathe 3s infinite ease-in-out;
+  margin: 0 auto; /* 水平居中 */
+  display: block;
+}
+
+.btn-hover {
+  opacity: 0.95;
+  transform: scale(0.98);
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* Custom Modal (Red Paper Style) */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  width: 80%;
+  max-width: 600rpx;
+  animation: popIn 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20rpx); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-paper {
+  background-color: #A61B15; /* 深红底 */
+  padding: 10rpx; /* 外框 */
+  border-radius: 12rpx;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.4);
+}
+
+.modal-inner-border {
+  border: 4rpx solid #E6C386; /* 金色边框 */
+  border-radius: 8rpx;
+  padding: 40rpx 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40rpx 40rpx; /* 模拟宣纸格纹 */
+}
+
+.modal-title {
+  font-size: 48rpx;
+  color: #FFD700;
+  font-weight: bold;
+  margin-bottom: 40rpx;
+  letter-spacing: 4rpx;
+  font-family: "Songti SC", serif;
+}
+
+.modal-text {
+  font-size: 34rpx;
+  color: #F3E6C5; /* 浅金文字 */
+  line-height: 1.8;
+  text-align: justify; /* 左右对齐 */
+  margin-bottom: 60rpx;
+  width: 100%;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 20rpx;
+  width: 100%;
+}
+
+.modal-btn {
+  flex: 1;
+  font-size: 30rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 40rpx;
+  background-color: transparent;
+  border: 2rpx solid #E6C386;
+  color: #E6C386;
+  padding: 0;
+  margin: 0; /* reset */
+}
+
+.copy-btn {
+  background-color: #E6C386;
+  color: #8B0000;
+  font-weight: bold;
+}
+
+.close-btn:active {
+  background-color: rgba(230, 195, 134, 0.1);
+}
+
+.footer-count {
+  font-size: 28rpx; /* 更大计数文字 */
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 20rpx;
+  text-align: center;
+}
